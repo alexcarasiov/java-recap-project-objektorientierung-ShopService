@@ -1,12 +1,27 @@
-import java.util.List;
+import lombok.With;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+@With
 public record Order(
         String id,
         List<Product> products,
         Status status) {
 
-    public enum Status {
-        PROCESSING, IN_DELIVERY, COMPLETED
+
+    enum Status {
+        PROCESSING(1), IN_DELIVERY(5), COMPLETED(10);
+        int id;
+
+        Status(int id) {
+            this.id = id;
+        }
+        static Optional<Status> findById(int id) {
+            return Arrays.stream(values())
+                    .filter(v -> v.id == id).findFirst();
+        }
     }
 
 }
