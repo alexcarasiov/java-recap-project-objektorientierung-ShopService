@@ -15,7 +15,11 @@ public class ShopService {
                 System.out.println("Product mit der Id: " + productId + " konnte nicht bestellt werden!");
                 return null;
             }
-            products.add(productToOrder);
+            try {
+                products.add(productToOrder.get());
+            } catch (Exception ex) {
+                System.out.println("Error Message: " + ex.getMessage() + "\n product is not saved.");
+            }
         }
 
         Order newOrder = new Order(UUID.randomUUID().toString(), products, Order.Status.PROCESSING);
