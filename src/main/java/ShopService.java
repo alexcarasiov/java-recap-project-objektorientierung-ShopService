@@ -26,4 +26,40 @@ public class ShopService {
 
         return orderRepo.addOrder(newOrder);
     }
+
+    public List<Order> findOrdersByStatus(int statusId) {
+        return List.copyOf(
+                orderRepo.getOrders()
+                .stream()
+                .filter(order -> order.status().id == statusId)
+                .toList()
+        );
+    }
+
+    public Order updateOrder(String orderId, int statusId) {
+        Optional<Order.Status> statusOptional = Order.Status.findById(statusId);
+        if (statusOptional.isEmpty()) {
+            System.out.println("Is not updated. Error statusId");
+            return null;
+        }
+
+        Order order = orderRepo.getOrderById(orderId);
+        if (order == null) {
+            System.out.println("Is not updated. Error orderId");
+            return null;
+        }
+
+        Order modifidOrder = order
+                .withId(orderId)
+                .withProducts(order.products())
+                .withStatus(statusOptional.get());
+
+        orderRepo.removeOrder(orderId);
+        orderRepo.addOrder(modifidOrder);
+        System.out.println("Status for order with Id: " + orderId + " is updated");
+
+        return modifidOrder;
+    }
+
+
 }
