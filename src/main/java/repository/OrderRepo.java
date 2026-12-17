@@ -1,3 +1,6 @@
+package repository;
+
+import entity.Order;
 import java.util.List;
 
 public interface OrderRepo {
