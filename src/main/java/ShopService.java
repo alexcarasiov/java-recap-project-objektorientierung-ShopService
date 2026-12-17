@@ -93,5 +93,11 @@ public class ShopService {
         return modifidOrder;
     }
 
+    public void printAllOrders() {
+        for (Order order : orderRepo.getOrders()) {
+            System.out.println("\n"+order);
+        }
+    }
+
 
 }
