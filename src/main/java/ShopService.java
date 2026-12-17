@@ -36,6 +36,21 @@ public class ShopService {
         );
     }
 
+    // Bonus: Ausstehende Bestellungen
+    public Map<String, Order> getOldestOrderPerStatus(Order.Status status) {
+        Map<String, Order> ordersMap = new LinkedHashMap<>();
+        List<Order> orders = findOrdersByStatus(status.getId())
+                .stream()
+                .sorted(Comparator.comparing(Order::createdAt))
+                .toList();
+
+        for (Order order : orders) {
+            ordersMap.put(order.createdAt().toString(),order);
+        }
+
+        return ordersMap;
+    }
+
     public Order updateOrder(String orderId, int statusId) {
         Optional<Order.Status> statusOptional = Order.Status.findById(statusId);
         if (statusOptional.isEmpty()) {
