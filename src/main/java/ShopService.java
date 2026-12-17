@@ -27,26 +27,32 @@ public class ShopService {
     }
 
     public Order addOrder(List<String> productIds) {
-        List<Product> products = new ArrayList<>();
-        for (String productId : productIds) {
-            Optional<Product> productToOrder = productRepo.getProductById(productId.trim());
-            if (productToOrder.isEmpty()) {
-                System.out.println("Product mit der Id: " + productId + " konnte nicht bestellt werden!");
-                continue;
+        if (!productIds.isEmpty()) {
+            List<Product> products = new ArrayList<>();
+            for (String productId : productIds) {
+                Optional<Product> productToOrder = productRepo.getProductById(productId.trim());
+                if (productToOrder.isEmpty()) {
+                    System.out.println("Product mit der Id: " + productId + " konnte nicht bestellt werden!");
+                    continue;
+                }
+                try {
+                    Product modifiedProduct = productToOrder.get()
+                            .withAmount(productToOrder.get().amount()
+                                    .subtract(new BigDecimal("1")));
+
+                    productRepo.removeProduct(productToOrder.get().id());
+                    productRepo.addProduct(modifiedProduct);
+                    products.add(modifiedProduct);
+                } catch (Exception ex) {
+                    System.out.println("Error Message: " + ex.getMessage() + "\n product is not added.");
+                }
             }
-            try {
-                Product modifiedProduct = productToOrder.get().withAmount(productToOrder.get().amount().subtract(new BigDecimal("1")));
-                productRepo.removeProduct(productToOrder.get().id());
-                productRepo.addProduct(modifiedProduct);
-                products.add(modifiedProduct);
-            } catch (Exception ex) {
-                System.out.println("Error Message: " + ex.getMessage() + "\n product is not added.");
+            if (!products.isEmpty()) {
+                Order newOrder = new Order(idService.generateId().toString(), products, Order.Status.PROCESSING);
+                return orderRepo.addOrder(newOrder);
             }
         }
-        if (!products.isEmpty()) {
-            Order newOrder = new Order(idService.generateId().toString(), products, Order.Status.PROCESSING);
-            return orderRepo.addOrder(newOrder);
-        }
+
         return null;
     }
 
