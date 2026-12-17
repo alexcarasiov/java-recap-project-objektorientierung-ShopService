@@ -1,9 +1,10 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+package repository;
 
-public class OrderMapRepo implements OrderRepo{
+import entity.Order;
+
+import java.util.*;
+
+public class OrderMapRepo implements OrderRepo {
     private Map<String, Order> orders = new HashMap<>();
 
     @Override
