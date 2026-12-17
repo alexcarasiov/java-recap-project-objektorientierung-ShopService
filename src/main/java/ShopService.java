@@ -13,6 +13,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class ShopService {
 
+    @Getter
     private final ProductRepo productRepo;
     private final OrderRepo orderRepo;
     @Getter
