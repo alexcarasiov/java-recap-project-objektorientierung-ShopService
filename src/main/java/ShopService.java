@@ -1,11 +1,28 @@
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import entity.Order;
+import entity.Product;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import repository.OrderMapRepo;
+import repository.OrderRepo;
+import repository.ProductRepo;
+import util.IdService;
 
+import java.util.*;
+
+
+@RequiredArgsConstructor
 public class ShopService {
-    private ProductRepo productRepo = new ProductRepo();
-    private OrderRepo orderRepo = new OrderMapRepo();
+
+    private final ProductRepo productRepo;
+    private final OrderRepo orderRepo;
+    @Getter
+    private final OrderRepo orderMap = new OrderMapRepo();
+    private final IdService idService;
+
+
+    public Order addOrderFromFile(String orderId, List<String> productId) {
+        return null;
+    }
 
     public Order addOrder(List<String> productIds) {
         List<Product> products = new ArrayList<>();
