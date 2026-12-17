@@ -1,17 +1,22 @@
+package repository;
+
+import entity.Product;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Getter
+@AllArgsConstructor
 public class ProductRepo {
-    private List<Product> products;
+    private final List<Product> products;
 
     public ProductRepo() {
         products = new ArrayList<>();
-        products.add(new Product("1", "Apfel"));
-    }
-
-    public List<Product> getProducts() {
-        return products;
+        products.add(new Product("1", "Apfel", 2.0));
     }
 
     public Optional<Product> getProductById(String id) {
