@@ -6,7 +6,7 @@ public class IdService {
 
     public UUID generateId() {
         UUID id = UUID.randomUUID();
-        return UUID.randomUUID();
+        return id;
     }
 
 }
