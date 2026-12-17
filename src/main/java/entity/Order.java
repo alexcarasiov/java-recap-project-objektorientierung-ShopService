@@ -2,8 +2,7 @@ package entity;
 
 import lombok.*;
 
-import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -13,11 +12,11 @@ public record Order(
         String id,
         List<Product> products,
         Status status,
-        LocalDateTime createdAt) {
+        Instant createdAt) {
 
     // Programmierung: Bestelldatum
     public Order(String id, List<Product> products, Status status) {
-        this(id,products,status,LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES));
+        this(id,products,status, Instant.now());
     }
 
     @Override
