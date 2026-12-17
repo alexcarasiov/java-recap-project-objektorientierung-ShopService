@@ -3,6 +3,7 @@ package entity;
 import lombok.*;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -16,7 +17,7 @@ public record Order(
 
     // Programmierung: Bestelldatum
     public Order(String id, List<Product> products, Status status) {
-        this(id,products,status, Instant.now());
+        this(id,products,status, Instant.now().truncatedTo(ChronoUnit.MILLIS));
     }
 
     @Override
