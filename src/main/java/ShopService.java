@@ -25,30 +25,39 @@ public class ShopService {
     }
 
     public Order addOrder(List<String> productIds) {
-        List<Product> products = new ArrayList<>();
-        for (String productId : productIds) {
-            Optional<Product> productToOrder = productRepo.getProductById(productId);
-            if (productToOrder.isEmpty()) {
-                System.out.println("Product mit der Id: " + productId + " konnte nicht bestellt werden!");
-                return null;
+        try {
+            List<Product> products = new ArrayList<>();
+            for (String productId : productIds) {
+                Optional<Product> productToOrder = productRepo.getProductById(productId.trim());
+                if (productToOrder.isEmpty() || productToOrder.get().amount() == 0) {
+                    System.out.println("Product mit der Id: " + productId + " konnte nicht bestellt werden!");
+                    continue;
+                }
+
+                Product modifiedProduct = productToOrder.get().withAmount(productToOrder.get().amount()-1);
+                productRepo.removeProduct(productToOrder.get().id());
+                productRepo.addProduct(modifiedProduct);
+                products.add(modifiedProduct);
+
             }
-            try {
-                products.add(productToOrder.get());
-            } catch (Exception ex) {
-                System.out.println("Error Message: " + ex.getMessage() + "\n product is not saved.");
+
+            if (!products.isEmpty()) {
+                Order newOrder = new Order(idService.generateId().toString(), products, Order.Status.PROCESSING);
+                return orderRepo.addOrder(newOrder);
             }
+
+        } catch (Exception ex) {
+            System.out.println("Error Message: " + ex.getMessage() + "\n product is not added.");
         }
 
-        Order newOrder = new Order(UUID.randomUUID().toString(), products, Order.Status.PROCESSING);
-
-        return orderRepo.addOrder(newOrder);
+        return null;
     }
 
     public List<Order> findOrdersByStatus(int statusId) {
         return List.copyOf(
                 orderRepo.getOrders()
                 .stream()
-                .filter(order -> order.status().id == statusId)
+                .filter(order -> order.status().getId() == statusId)
                 .toList()
         );
     }
